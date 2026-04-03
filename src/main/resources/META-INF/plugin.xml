@@ -1,0 +1,18 @@
+<idea-plugin>
+    <id>dmitry.batkovich.skill-search</id>
+    <name>Skill Search Everywhere</name>
+    <vendor url="https://github.com/dmitrybatkovich">Dmitry Batkovich</vendor>
+    <description><![CDATA[
+        Adds an <b>AI Skills</b> contributor to Search Everywhere and indexes local
+        <a href="https://developers.openai.com/codex/skills">Codex skills</a> plus
+        <a href="https://code.claude.com/docs/en/skills">Claude Code skills</a>.
+        The contributor participates in global Search Everywhere results and appears
+        as its own dedicated tab.
+    ]]></description>
+
+    <depends>com.intellij.modules.lang</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <searchEverywhereContributor implementation="dmitry.batkovich.AiSkillSearchContributorFactory"/>
+    </extensions>
+</idea-plugin>
