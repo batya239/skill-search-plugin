@@ -61,11 +61,9 @@ class AiSkillSearchContributor(
 
     override fun processSelectedItem(item: AgentSkill, modifiers: Int, searchText: String): Boolean {
         val virtualFile = LocalFileSystem.getInstance().refreshAndFindFileByNioFile(item.skillFile) ?: return false
-        ApplicationManager.getApplication().invokeLater {
-            if (!project.isDisposed) {
-                FileEditorManager.getInstance(project).openFile(virtualFile, true)
-            }
-        }
+        ApplicationManager.getApplication().invokeLater( {
+            FileEditorManager.getInstance(project).openFile(virtualFile, true)
+        }, project.disposed)
         return true
     }
 
